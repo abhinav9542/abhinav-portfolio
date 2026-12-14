@@ -6,6 +6,7 @@ import { CaseStudyView } from '@/components/case-study/CaseStudyView'
 import { StoryHero } from '@/components/project-story/StoryHero'
 import { StoryBeats } from '@/components/project-story/StoryBeats'
 import { StoryChapter } from '@/components/project-story/StoryChapter'
+import { NextCase } from '@/components/case-study/NextCase'
 import { ChapterRail } from '@/components/project-story/ChapterRail'
 import { ProjectNav } from '@/components/project-detail/ProjectNav'
 import { useProjectTheme } from '@/hooks/useProjectTheme'
@@ -103,6 +104,7 @@ export function ProjectDetailPage() {
         </AnimatePresence>
       </div>
       )}
+      {study && next && <NextCase project={next} />}
       {!study && (!story || fileOpen) && <ChapterRail sections={project.sections} />}
       <ProjectNav prev={prev} next={next} />
     </article>

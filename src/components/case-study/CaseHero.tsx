@@ -42,7 +42,8 @@ export function CaseHero({ project, study }: { project: ProjectData; study: Case
           src={image.src}
           alt=""
           aria-hidden
-          className={`absolute inset-0 -z-20 h-full w-full object-cover ${mirrored ? 'opacity-75' : 'opacity-45'}`}
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          style={{ opacity: study.heroOpacity ?? (mirrored ? 0.75 : 0.45) }}
         />
       )}
       <div

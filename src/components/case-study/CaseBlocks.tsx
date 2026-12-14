@@ -1,13 +1,18 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import type { CaseBlock } from '@/types/project'
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
 import { Figure } from './Figure'
 
 /** Small orange line + label above every section heading. */
+/** The chapter number of the block being drawn, so its eyebrow reads "03 · Research". */
+const ChapterContext = createContext<number | undefined>(undefined)
+
 function Eyebrow({ children }: { children: ReactNode }) {
+  const chapter = useContext(ChapterContext)
   return (
     <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.35em] text-terracotta">
       <span aria-hidden className="h-px w-8 bg-terracotta/70" />
+      {chapter ? `${String(chapter).padStart(2, '0')} · ` : null}
       {children}
     </p>
   )
@@ -108,8 +113,47 @@ function Callout({ block }: { block: Extract<CaseBlock, { kind: 'callout' }> }) 
   )
 }
 
-export function CaseBlockView({ block }: { block: CaseBlock }) {
+export function CaseBlockView({ block, chapter }: { block: CaseBlock; chapter?: number }) {
+  return (
+    <ChapterContext.Provider value={chapter}>
+      <BlockInner block={block} />
+    </ChapterContext.Provider>
+  )
+}
+
+function BlockInner({ block }: { block: CaseBlock }) {
   switch (block.kind) {
+    case 'glance':
+      return (
+        <section className="mx-auto max-w-6xl px-6 pb-6 pt-16 sm:px-10 sm:pt-20">
+          <RevealOnScroll>
+            <p className="text-[11px] font-medium uppercase tracking-[0.35em] text-warm-gray">At a glance</p>
+            <div className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-3">
+              {[
+                ['The problem', block.problem],
+                ['What I did', block.did],
+                ['The outcome', block.outcome],
+              ].map(([label, text]) => (
+                <div key={label} className="bg-[#08080c] p-7 sm:p-8">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-terracotta">{label}</p>
+                  <p className="mt-4 text-[17px] leading-relaxed text-ink/85">{text}</p>
+                </div>
+              ))}
+            </div>
+            {block.meta && (
+              <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3">
+                {block.meta.map((m) => (
+                  <div key={m.label} className="flex items-baseline gap-3">
+                    <dt className="text-[11px] uppercase tracking-[0.25em] text-warm-gray">{m.label}</dt>
+                    <dd className="text-sm text-ink/80">{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </RevealOnScroll>
+        </section>
+      )
+
     case 'intro':
       return (
         <section id={block.id} className="mx-auto max-w-6xl px-6 py-28 sm:px-10">
@@ -312,6 +356,244 @@ export function CaseBlockView({ block }: { block: CaseBlock }) {
               </RevealOnScroll>
             ))}
           </div>
+        </section>
+      )
+
+    case 'video':
+      return (
+        <section id={block.id} className="mx-auto max-w-6xl px-6 pb-12 sm:px-10">
+          <RevealOnScroll>
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_30px_80px_-40px_rgba(255,106,40,0.35)]">
+              <video
+                src={block.src}
+                poster={block.poster}
+                controls
+                muted
+                playsInline
+                preload="metadata"
+                className="aspect-[3/1] w-full"
+              />
+            </div>
+            {block.caption && <p className="mt-3 text-xs text-warm-gray">{block.caption}</p>}
+          </RevealOnScroll>
+        </section>
+      )
+
+    case 'tools':
+      return (
+        <section id={block.id} className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-28">
+          <RevealOnScroll className="max-w-2xl">
+            <Eyebrow>{block.eyebrow}</Eyebrow>
+            <h2 className={heading}>{block.heading}</h2>
+            {block.body && <p className={body}>{block.body}</p>}
+          </RevealOnScroll>
+          <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {block.tools.map((tool, i) => (
+              <li key={tool.name} className="list-none">
+                <RevealOnScroll delay={i * 0.06} className="h-full">
+                  <div className="h-full rounded-2xl border border-white/10 bg-white/[0.035] p-6">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/90 p-2.5">
+                      <img src={tool.logo} alt={`${tool.name} logo`} loading="lazy" className="h-full w-full object-contain" />
+                    </span>
+                    <h3 className="mt-5 font-display text-xl text-navy">{tool.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink/70">{tool.role}</p>
+                  </div>
+                </RevealOnScroll>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+
+    case 'journey':
+      return (
+        <section id={block.id} className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-28">
+          <RevealOnScroll className="max-w-2xl">
+            <Eyebrow>{block.eyebrow}</Eyebrow>
+            <h2 className={heading}>{block.heading}</h2>
+            {block.body && <p className={body}>{block.body}</p>}
+          </RevealOnScroll>
+
+          {/* The trail: a glowing line with one numbered stop per change. */}
+          <ol className="relative mt-16">
+            <span
+              aria-hidden
+              className="absolute bottom-6 left-5 top-6 w-px bg-gradient-to-b from-terracotta/10 via-terracotta/70 to-terracotta lg:left-1/2"
+            />
+            {block.stages.map((stage, i) => {
+              const right = i % 2 === 1
+              const last = i === block.stages.length - 1
+              return (
+                <li key={stage.title} className="relative list-none pb-14 pl-16 last:pb-0 lg:pl-0">
+                  <span
+                    aria-hidden
+                    className={`absolute left-5 top-6 z-10 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-terracotta font-display text-sm lg:left-1/2 ${
+                      last ? 'bg-terracotta text-black shadow-[0_0_30px_var(--color-terracotta)]' : 'bg-[#0b0b10] text-terracotta'
+                    }`}
+                  >
+                    {i + 1}
+                  </span>
+                  <RevealOnScroll>
+                    <div className="grid items-center gap-5 lg:grid-cols-2 lg:gap-24">
+                      <div className={right ? 'lg:order-2' : ''}>
+                        <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b10] shadow-[0_30px_80px_-40px_rgba(255,106,40,0.35)]">
+                          <img src={stage.image.src} alt={stage.image.alt} loading="lazy" draggable={false} className="h-full w-full object-cover" />
+                        </div>
+                      </div>
+                      <div className={right ? 'lg:order-1 lg:text-right' : ''}>
+                        <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-terracotta">{stage.tag}</p>
+                        <h3 className="mt-3 font-display text-2xl text-navy sm:text-3xl">{stage.title}</h3>
+                        <p className="mt-3 text-[15px] leading-relaxed text-ink/75">{stage.text}</p>
+                      </div>
+                    </div>
+                  </RevealOnScroll>
+                </li>
+              )
+            })}
+          </ol>
+
+          {block.play && (
+            <RevealOnScroll className="mt-16">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-7 sm:p-9">
+                <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-terracotta">{block.play.title}</p>
+                <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+                  {block.play.steps.map((step) => (
+                    <li key={step.move} className="list-none border-t border-white/15 pt-4">
+                      <p className="font-display text-lg text-navy">{step.move}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-ink/70">{step.result}</p>
+                    </li>
+                  ))}
+                </ol>
+                {block.play.note && <p className="mt-6 text-sm text-warm-gray">{block.play.note}</p>}
+              </div>
+            </RevealOnScroll>
+          )}
+
+          {block.fixes && (
+            <RevealOnScroll className="mt-8">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="mr-2 text-[11px] font-medium uppercase tracking-[0.3em] text-warm-gray">Fixed on the way</span>
+                {block.fixes.map((fix) => (
+                  <span key={fix} className="rounded-full border border-white/12 px-3.5 py-1.5 text-xs text-ink/70">
+                    {fix}
+                  </span>
+                ))}
+              </div>
+            </RevealOnScroll>
+          )}
+        </section>
+      )
+
+    case 'columns':
+      return (
+        <section id={block.id} className="border-y border-white/10 bg-white/[0.02] py-24 sm:py-32">
+          <div className="mx-auto max-w-6xl px-6 sm:px-10">
+            <RevealOnScroll className="max-w-2xl">
+              <Eyebrow>{block.eyebrow}</Eyebrow>
+              <h2 className={heading}>{block.heading}</h2>
+            </RevealOnScroll>
+            <div className="mt-14 grid gap-6 lg:grid-cols-3">
+              {block.columns.map((column, i) => (
+                <RevealOnScroll key={column.title} delay={i * 0.08} className="h-full">
+                  <div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-7">
+                    <span className="font-display text-3xl text-terracotta">{String(i + 1).padStart(2, '0')}</span>
+                    <h3 className="mt-3 font-display text-2xl text-navy">{column.title}</h3>
+                    {column.groups.map((group, g) => (
+                      <div key={group.label ?? g} className="mt-6">
+                        {group.label && (
+                          <p className="mb-1 text-[11px] font-medium uppercase tracking-[0.3em] text-terracotta">{group.label}</p>
+                        )}
+                        <ul>
+                          {group.points.map((point) => (
+                            <li key={point.title} className="list-none border-t border-white/10 py-3.5">
+                              <p className="text-[15px] font-medium text-ink">{point.title}</p>
+                              <p className="mt-1 text-sm leading-relaxed text-ink/65">{point.text}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </RevealOnScroll>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+
+    case 'pair':
+      return (
+        <section id={block.id} className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-28">
+          <RevealOnScroll className="max-w-2xl">
+            <Eyebrow>{block.eyebrow}</Eyebrow>
+            <h2 className={heading}>{block.heading}</h2>
+          </RevealOnScroll>
+          {block.items.map((item, i) => {
+            const [lead, ...rest] = item.images
+            return (
+              <div key={item.title} className="mt-16">
+                <RevealOnScroll className="flex max-w-3xl gap-4">
+                  <span className="font-display text-3xl leading-none text-terracotta">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3 className="font-display text-2xl text-navy sm:text-3xl">{item.title}</h3>
+                    <p className="mt-3 text-base leading-relaxed text-ink/75">{item.text}</p>
+                  </div>
+                </RevealOnScroll>
+                {rest.length === 0 ? (
+                  <RevealOnScroll className="mt-8">
+                    <Figure image={lead} />
+                  </RevealOnScroll>
+                ) : (
+                  // Each picture grows in proportion to its shape, so the row is one height with nothing cropped.
+                  <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row">
+                    {item.images.map((image) => (
+                      <div key={image.src} className="w-full min-w-0 sm:w-0" style={{ flexGrow: image.ratio }}>
+                        <RevealOnScroll>
+                          <Figure image={image} />
+                        </RevealOnScroll>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )
+          })}
+        </section>
+      )
+
+    case 'comic':
+      return (
+        <section id={block.id} className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-28">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <RevealOnScroll className="lg:col-span-7">
+              <Eyebrow>{block.eyebrow}</Eyebrow>
+              <h2 className={heading}>{block.heading}</h2>
+              {block.body && <p className={body}>{block.body}</p>}
+            </RevealOnScroll>
+            <RevealOnScroll delay={0.1} className="mx-auto w-full max-w-[280px] lg:col-span-5">
+              <Figure image={block.team} />
+            </RevealOnScroll>
+          </div>
+          <ol className="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {block.pages.map((page, i) => (
+              <li key={page.src} className="list-none">
+                <RevealOnScroll delay={i * 0.08}>
+                  <a
+                    href={page.src}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open comic page ${i + 1} full size`}
+                    className="group block overflow-hidden rounded-2xl border border-white/10 shadow-[0_30px_80px_-40px_rgba(255,106,40,0.35)] transition-colors hover:border-terracotta/60"
+                  >
+                    <img src={page.src} alt={page.alt} loading="lazy" draggable={false} className="aspect-[2/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+                  </a>
+                  <p className="mt-3 text-xs text-warm-gray">
+                    Page {i + 1} of {block.pages.length}. Select to enlarge.
+                  </p>
+                </RevealOnScroll>
+              </li>
+            ))}
+          </ol>
         </section>
       )
 

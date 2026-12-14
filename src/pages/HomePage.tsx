@@ -36,10 +36,10 @@ export function HomePage() {
         <SculptureCanvas />
       </Suspense>
       <Hero />
+      <WorkGrid />
       <AboutPreview />
       <ExperienceSection />
       <StatsBar />
-      <WorkGrid />
       <ContactSection />
     </>
   )

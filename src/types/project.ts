@@ -141,6 +141,20 @@ export type CaseBlock =
   | { kind: 'callout'; id?: string; eyebrow: string; heading: string; body?: string; image: ProjectImage; ratio: number; zoom: ProjectImage; target: { x: number; y: number; rw: number; rh: number }; caption?: string }
   /** How a product works, as picture steps joined by arrows; one row per product. */
   | { kind: 'flow'; id?: string; eyebrow: string; heading: string; body?: string; rows: { name: string; aspect?: string; steps: { image: ProjectImage; title: string; body: string; focus?: string }[] }[] }
+  /** The whole case study in three lines, right under the hero: problem, what I did, outcome. */
+  | { kind: 'glance'; problem: string; did: string; outcome: string; meta?: ProjectMeta[] }
+  /** A project's progress as a trail: one stop per change, from the first attempt to the final piece. */
+  | { kind: 'journey'; id?: string; eyebrow: string; heading: string; body?: string; stages: { tag: string; title: string; text: string; image: ProjectImage }[]; fixes?: string[]; play?: { title: string; steps: { move: string; result: string }[]; note?: string } }
+  /** A silent, looping-free video of the work in use. */
+  | { kind: 'video'; id?: string; src: string; poster: string; caption?: string }
+  /** Software and tools used, each with its logo and what it did. */
+  | { kind: 'tools'; id?: string; eyebrow: string; heading: string; body?: string; tools: { name: string; role: string; logo: string }[] }
+  /** Side-by-side columns of short points, e.g. my role, learnings, what comes next. */
+  | { kind: 'columns'; id?: string; eyebrow: string; heading: string; columns: { title: string; groups: { label?: string; points: { title: string; text: string }[] }[] }[] }
+  /** A heading over numbered stories, each with its own pictures: the first full width, the rest sharing a row. */
+  | { kind: 'pair'; id?: string; eyebrow: string; heading: string; items: { title: string; text: string; images: (ProjectImage & { ratio: number })[] }[] }
+  /** The project retold as a comic: the team as characters, then the pages in reading order. */
+  | { kind: 'comic'; id?: string; eyebrow: string; heading: string; body?: string; team: ProjectImage; pages: ProjectImage[] }
   /** A numbered run of steps — process, research method, flow. */
   | { kind: 'steps'; id?: string; eyebrow: string; heading: string; body?: string; image?: ProjectImage; steps: { title: string; body: string }[] }
   /** A single large pull-line between sections. */
@@ -155,6 +169,10 @@ export interface CaseStudy {
   heroImage?: ProjectImage
   /** Flip the hero photo and put the facts top right, to keep a product at the photo's bottom visible. */
   heroMirrored?: boolean
+  /** How strongly the hero photo shows; default is a dimmed 0.45 (0.75 when mirrored). */
+  heroOpacity?: number
+  /** The chapters shown in the side index; each id must match a block with that id. */
+  chapters?: { id: string; label: string }[]
   blocks: CaseBlock[]
 }
 

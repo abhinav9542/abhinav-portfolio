@@ -165,6 +165,9 @@ export function WorkGrid() {
                       ref={(el) => {
                         cardRefs.current[index] = el;
                       }}
+                      className={`w-full md:max-w-[340px] ${
+                        side === "left" ? "md:ml-auto" : "md:mr-auto"
+                      }`}
                       initial={{
                         opacity: 0,
                         scale: 0.9,

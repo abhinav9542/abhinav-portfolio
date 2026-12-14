@@ -41,7 +41,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <div
           className={
             SPACE
-              ? 'relative m-3 aspect-[16/10] shrink-0 overflow-hidden rounded-xl'
+              ? 'relative m-2.5 aspect-[16/9] shrink-0 overflow-hidden rounded-xl'
               : 'relative aspect-[4/3] w-full shrink-0 overflow-hidden'
           }
         >
@@ -75,14 +75,16 @@ export function ProjectCard({ project }: ProjectCardProps) {
           )}
         </div>
 
-        <div className={SPACE ? 'px-6 pb-6 pt-3' : 'p-6'}>
+        <div className={SPACE ? 'px-5 pb-5 pt-2.5' : 'p-6'}>
           <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <Tag key={tag}>{tag}</Tag>
+            {(SPACE ? project.tags.slice(0, 2) : project.tags).map((tag) => (
+              <Tag key={tag} className={SPACE ? 'px-2.5! py-1! text-[10px]!' : ''}>
+                {tag}
+              </Tag>
             ))}
           </div>
-          <div className="mt-4 flex items-center justify-between gap-4">
-            <h3 className="font-display text-2xl text-navy">{project.title}</h3>
+          <div className={`flex items-center justify-between gap-4 ${SPACE ? 'mt-3' : 'mt-4'}`}>
+            <h3 className={`font-display text-navy ${SPACE ? 'text-xl' : 'text-2xl'}`}>{project.title}</h3>
             <span
               aria-hidden
               className="flex h-9 w-9 shrink-0 -translate-x-1 items-center justify-center rounded-full border border-navy/15 text-navy opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:border-terracotta group-hover:text-terracotta group-hover:opacity-100"
@@ -90,7 +92,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               →
             </span>
           </div>
-          <p className={`mt-2 text-sm text-warm-gray ${SPACE ? 'line-clamp-2' : ''}`}>{project.tagline}</p>
+          <p className={`mt-1.5 text-warm-gray ${SPACE ? 'line-clamp-2 text-[13px] leading-snug' : 'text-sm'}`}>{project.tagline}</p>
         </div>
       </motion.div>
     </Link>

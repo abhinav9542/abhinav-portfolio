@@ -13,6 +13,7 @@ import type { ProjectData } from '@/types/project'
 
 const dementiaAidBase = '/projects/dementia-aid'
 const steamDeckBase = '/projects/steam-deck-ergonomics'
+const teslaBase = '/projects/tesla-invisible-connects'
 
 export const projects: ProjectData[] = [
   {
@@ -34,7 +35,26 @@ export const projects: ProjectData[] = [
       ],
       heroImage: { src: `${dementiaAidBase}/pebble-lighting-hero.jpg`, alt: 'Mem Pebble glowing beside an elderly woman at sunset' },
       heroMirrored: true,
+      chapters: [
+        { id: 'problemStatement', label: 'Problem' },
+        { id: 'research', label: 'Research' },
+        { id: 'explorations', label: 'Ideas' },
+        { id: 'memPebble', label: 'Concepts' },
+        { id: 'productDevelopment', label: 'Prototype' },
+        { id: 'reflection', label: 'Reflection' },
+      ],
       blocks: [
+        {
+          kind: 'glance',
+          problem: "Dementia in India is set to more than double by 2050, and most care happens at home with little gentle, non-medical support.",
+          did: "Observed and spoke with patients, caregivers and psychologists, found three recurring struggles, then sketched and prototyped two concepts.",
+          outcome: "Mem Pebble and Anvika Button: two product concepts, shown as a 3D-printed model. A first-semester project, not yet tested with users.",
+          meta: [
+            { label: "Role", value: "UX Researcher & Product Designer" },
+            { label: "Year", value: "2025" },
+            { label: "Scope", value: "Research to a 3D-printed prototype" },
+          ],
+        },
         {
           kind: 'intro',
           eyebrow: 'The idea',
@@ -170,7 +190,7 @@ export const projects: ProjectData[] = [
         {
           kind: 'feature',
           id: 'memPebble',
-          eyebrow: 'Product one',
+          eyebrow: 'Concept one',
           heading: 'Mem Pebble',
           body: 'A gentle companion for memory, comfort and safety. Its smooth handheld form gives grounding relief for anxiety, and an ambient light shifts its color temperature to ease sundowning, with music and photo cues that strengthen recent memories.',
           bullets: ['Handheld comfort for anxiety', 'Ambient light that eases the evening', 'Music therapy and on-device visual cues'],
@@ -180,7 +200,7 @@ export const projects: ProjectData[] = [
         {
           kind: 'feature',
           id: 'anvikaButton',
-          eyebrow: 'Product two',
+          eyebrow: 'Concept two',
           heading: 'Anvika Button',
           body: 'A smart button that guides at every step. It looks like an ordinary clothing button and runs for months on low-energy signals. As the wearer comes within 1–1.5 meters, the door sign glows to confirm the right room, with no words needed.',
           bullets: ['Blends into everyday clothing', 'Door signage glows as you approach', 'Safer night-time navigation'],
@@ -290,6 +310,18 @@ export const projects: ProjectData[] = [
           target: { x: 89.6, y: 89.6, rw: 9, rh: 10.5 },
           zoom: { src: `${dementiaAidBase}/pebble-3d-print.jpg`, alt: 'The 3D-printed Mem Pebble model up close', caption: 'The 3D-printed Mem Pebble, up close.' },
           caption: 'Printed in PLA at 10.8 × 8.2 × 11.8 cm.',
+        },
+        {
+          kind: 'steps',
+          id: 'reflection',
+          eyebrow: 'Reflection',
+          heading: 'Where it stopped, and what comes next.',
+          body: 'This was a first-semester concept project. It ended at a 3D-printed model and has not been tested with users, so it is a proposal, not a proven result.',
+          steps: [
+            { title: 'Test with people', body: 'Run usability tests with people with dementia and their caregivers, starting with low-fidelity prototypes.' },
+            { title: 'Specify the technology', body: 'Define the sensing range, battery life and how a door sign knows which room is the right one.' },
+            { title: 'Weigh the evidence', body: 'Published findings on light and music are mixed, so the warm evening light is a comfort, not a treatment.' },
+          ],
         },
         {
           kind: 'closing',
@@ -535,7 +567,27 @@ export const projects: ProjectData[] = [
         { label: 'Guidance', value: 'Dr. Samrat Dev' },
         { label: 'Year', value: '2026' },
       ],
+      chapters: [
+        { id: 'brief', label: 'Problem' },
+        { id: 'anthropometry', label: 'Hand data' },
+        { id: 'observations', label: 'Issues' },
+        { id: 'ideation', label: 'Ideation' },
+        { id: 'grips', label: 'Redesign' },
+        { id: 'finalRendition', label: 'Outcome' },
+      ],
       blocks: [
+        {
+          kind: 'glance',
+          problem: "A benchmark handheld that long sessions still make uncomfortable: grip fatigue, thumb strain and palm pressure.",
+          did: "Found seven issues through sustained use, designed to percentile hand data from the 5th-percentile female to the 95th-percentile male, and redesigned four details.",
+          outcome: "Curved side grips, a deeper rear grip, textured trackpads and a faceted disc D-pad, all inside the original 298 × 117 mm body.",
+          meta: [
+            { label: "Role", value: "Industrial Designer" },
+            { label: "Programme", value: "M.Des Interaction Design, UPES" },
+            { label: "Guidance", value: "Dr. Samrat Dev" },
+            { label: "Year", value: "2026" },
+          ],
+        },
         {
           kind: 'intro',
           eyebrow: 'The brief',
@@ -1323,6 +1375,243 @@ export const projects: ProjectData[] = [
         ],
       },
     ],
+  },
+  {
+    slug: 'tesla-invisible-connects',
+    title: 'Tesla: The Invisible Connects',
+    tagline:
+      'An interactive wall projection where electricity connects two people: their own bodies redrawn as living light, answering every gesture.',
+    role: 'Concept, Visual & Gameplay Design',
+    year: '2026',
+    coverImage: `${teslaBase}/arch.jpg`,
+    tags: ['Immersive Experience', 'Interaction Design', 'Real-time Projection'],
+    featured: true,
+    overview: {
+      question: 'How might electricity make an invisible connection between two people visible?',
+      branches: [
+        {
+          label: 'Idea',
+          points: ['Electricity as the medium of connection.', 'Tesla as the doorway.'],
+          image: { src: `${teslaBase}/moodboard.jpg`, alt: 'Mood board for the Tesla installation' },
+          sectionId: 'idea',
+        },
+        {
+          label: 'Experience',
+          points: ['Wake, connect, charge, duel.', 'Learned by playing, not reading.'],
+          image: { src: `${teslaBase}/arch.jpg`, alt: 'The arch of lightning and a silhouette' },
+          sectionId: 'journey',
+        },
+        {
+          label: 'Build',
+          points: ['Twenty-two rounds of build, test and correct.'],
+          image: { src: `${teslaBase}/first.jpg`, alt: 'The first working version in TouchDesigner' },
+          sectionId: 'journey',
+        },
+        {
+          label: 'Exhibition',
+          points: ['Strangers turned it into a race to throw first.'],
+          image: { src: `${teslaBase}/classroom.jpg`, alt: 'The installation running in a classroom' },
+          sectionId: 'exhibition',
+        },
+        {
+          label: 'Reflection',
+          points: ['A quiet piece about connection that became a game.'],
+          image: { src: `${teslaBase}/duel.jpg`, alt: 'Energy balls in the duel' },
+          sectionId: 'reflection',
+        },
+      ],
+    },
+    caseStudy: {
+      facts: [
+        { label: 'My role', value: 'Inspiration and concept, character design, sound effects and weapons' },
+        { label: 'Team', value: 'Two people, with Jasnoor Singh Rainoo' },
+        { label: 'Course', value: 'Immersive Experiences, Semester 3 · 2026' },
+        { label: 'Built with', value: 'TouchDesigner, MediaPipe, Python, a phone camera and a portable projector' },
+      ],
+      heroImage: { src: `${teslaBase}/hero-bg.jpg`, alt: '' },
+      heroOpacity: 0.95,
+      chapters: [
+        { id: 'idea', label: 'Inspiration' },
+        { id: 'sketches', label: 'Sketches' },
+        { id: 'resources', label: 'Tools' },
+        { id: 'journey', label: 'Journey' },
+        { id: 'exhibition', label: 'Exhibition' },
+        { id: 'reflection', label: 'Reflection' },
+        { id: 'comic', label: 'Comic' },
+      ],
+      blocks: [
+        {
+          kind: 'glance',
+          problem: "Most of what connects people is invisible. Can a wall make that connection visible, and something people can play with?",
+          did: "Led the concept, the silhouette design and the gameplay, through twenty-two rounds of build, test and correct, directing an AI assistant with prompts.",
+          outcome: "It ran at the exhibition: strangers raced to throw first. Feedback asked for more weapons, a better soundtrack and a proper game mode.",
+        },
+        {
+          kind: 'pair',
+          id: 'idea',
+          eyebrow: 'Inspiration',
+          heading: 'What inspired me?',
+          items: [
+            {
+              title: 'My idol, Nikola Tesla',
+              text: 'Tesla is my personal idol. What stays with me is his dedication to wireless connection: sending energy and signals through the air, without wires, so that everyone could share them.',
+              images: [
+                { src: `${teslaBase}/tesla-springs.jpg`, alt: 'Nikola Tesla seated in his Colorado Springs laboratory beside huge electrical discharges', caption: 'Colorado Springs laboratory, c. 1899. A double exposure: the sparks and Tesla were photographed separately. Wellcome Collection, CC BY 4.0.', aspect: 'aspect-[2200/1661]', ratio: 1.325 },
+                { src: `${teslaBase}/tesla-globe-1918.jpg`, alt: 'Nikola Tesla holding a lamp that is lit without wires', caption: 'Holding a wirelessly lit lamp, 1918. Nikola Tesla Museum, CC BY-SA 4.0.', aspect: 'aspect-[1100/1435]', ratio: 0.767 },
+              ],
+            },
+            {
+              title: 'A wall you connect through',
+              text: 'The second spark: an interactive wall at the John S. Dyson New York Energy Zone, the New York Power Authority visitor center in Utica. Two people reach toward a glowing blue projection, and electric arcs pass between figures on the wall. Connection became something you do with your body.',
+              images: [
+                { src: `${teslaBase}/inspiration-wall.jpg`, alt: 'Two visitors reaching toward a glowing blue projection wall with electric arcs between figures and the years 1893, 1901 and 1943', caption: 'Enhanced visual of the Energy Zone wall with Tesla\u2019s milestones, based on a Daily Sentinel photo.', aspect: 'aspect-[838/642]', ratio: 1.305, width: '80%' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'gallery',
+          id: 'sketches',
+          eyebrow: 'Initial ideation',
+          heading: 'The game, sketched first.',
+          body: 'Before building anything, I drew the experience screen by screen: the title screen, two players, the orb and hammer gestures, damage, the power bars and the weapons.',
+          columns: 1,
+          images: [
+            { src: `${teslaBase}/sketch-storyboard.png`, alt: 'Pencil storyboard of the Tesla experience: title screen, two players, gestures, damage, power bars and weapons', caption: 'Screen-by-screen storyboard, from the title screen to the hammer throw.', aspect: 'aspect-[2012/1436]', bare: true, fit: 'contain' },
+          ],
+        },
+        {
+          kind: 'feature',
+          eyebrow: 'Initial ideation',
+          heading: 'Who is fighting?',
+          body: 'I also sketched the players as bodies made of energy, with rings at the joints, lines across the chest and electricity coming from the hands. The idea behind the silhouettes on the wall starts here.',
+          image: { src: `${teslaBase}/sketch-fighters.png`, alt: 'Pencil sketches of the fighters: jointed bodies with rings at the joints and electricity from the hands', caption: 'Early fighter and player studies.', aspect: 'aspect-[1226/1252]', bare: true, fit: 'contain' },
+          flip: true,
+        },
+        {
+          kind: 'tools',
+          id: 'resources',
+          eyebrow: 'Resources',
+          heading: 'Tools behind the wall.',
+          tools: [
+            { name: 'TouchDesigner', logo: `${teslaBase}/logo-touchdesigner.png`, role: 'The real-time engine: orb, arch, silhouettes, currents and weapons.' },
+            { name: 'MediaPipe', logo: `${teslaBase}/logo-mediapipe.svg`, role: 'Body pose and person segmentation for two players.' },
+            { name: 'Claude', logo: `${teslaBase}/logo-claude.png`, role: 'AI assistant I directed to write JavaScript and the code behind the wall.' },
+            { name: 'DroidCam', logo: `${teslaBase}/logo-droidcam.png`, role: 'Turned my phone into the camera that watches the players.' },
+            { name: 'Audacity', logo: `${teslaBase}/logo-audacity.png`, role: 'Shaping the 3D sound.' },
+          ],
+        },
+        {
+          kind: 'journey',
+          id: 'journey',
+          eyebrow: 'Development journey',
+          heading: 'From a blob to a game.',
+          body: 'Twenty-two rounds of build, test and correct. First getting anything to light up, then making the wall respond, then turning it into a game.',
+          stages: [
+            { tag: "Start", title: "Setup and first scripts", text: "Installed Python libraries, the MediaPipe plugin and TouchDesigner. With Claude writing JavaScript and other code as I directed, hand tracking made the first effects react to my fingers.", image: { src: `${teslaBase}/journey-setup.jpg`, alt: "A terminal window installing the tracking libraries" } },
+            { tag: "First version", title: "A thick blob", text: "The orb, arch and first silhouette worked, but the figure was a heavy glowing mass that hid the person it was meant to show.", image: { src: `${teslaBase}/journey-blob.jpg`, alt: "The first silhouette: a thick glowing mass inside the arch" } },
+            { tag: "Ten rounds", title: "A thin outline of light", text: "Rewritten as a thin edge with a hollow body and veins. A skeleton model plus the camera mask fixed glitches and stick figures.", image: { src: `${teslaBase}/arch.jpg`, alt: "A thin electric silhouette inside the arch" } },
+            { tag: "Interaction", title: "Reach and charge", text: "Reach toward each other and a current jumps between you. Raise a hand and the arch pours a bolt into it.", image: { src: `${teslaBase}/step-connect.jpg`, alt: "A current of lightning between two silhouettes" } },
+            { tag: "On the wall", title: "Projector and camera", text: "A projector window with corner pins, a calibration grid and a camera keystone, with my phone as the camera over USB.", image: { src: `${teslaBase}/journey-wall.jpg`, alt: "The calibration grid over the orb screen" } },
+            { tag: "Colour", title: "Red against blue", text: "The second person was just another colour, so the left player became red and the right blue, and each current took its owner’s colour.", image: { src: `${teslaBase}/visitors1.jpg`, alt: "A red and a blue figure on the projector screen" } },
+            { tag: "Weapons", title: "Energy balls and a hammer", text: "Both hands up forms an energy ball that two players throw and clash. A left-hand bolt did not look right, so I replaced it with Thor’s hammer.", image: { src: `${teslaBase}/duel.jpg`, alt: "Frames of the energy ball duel" } },
+            { tag: "Stakes", title: "Power bars and sound", text: "Health bars made it a game: a hammer takes 20%, an energy ball 40%. A live hum, blast, crack and thunder gave the wall a presence.", image: { src: `${teslaBase}/journey-health.jpg`, alt: "Segmented health bars above a red and a blue player" } },
+            { tag: "Final", title: "The duel", text: "Two players, no instructions: electricity you can reach across, charge and throw.", image: { src: `${teslaBase}/step-duel.jpg`, alt: "The final game with both players and their health bars" } },
+          ],
+          play: {
+            title: 'How the final version is played',
+            steps: [
+              { move: 'Stand by', result: 'A plasma orb hums and waits.' },
+              { move: 'Wave a hand', result: 'The arch rises and you become electricity.' },
+              { move: 'Reach out', result: 'A current jumps between you.' },
+              { move: 'Hand straight up', result: 'The arch pours a bolt into it.' },
+              { move: 'Both hands, then throw', result: 'An energy ball; one hand brings the hammer.' },
+            ],
+            note: 'The left player is always red and the right player is always blue.',
+          },
+          fixes: ['All-white output', 'Phantom figures', 'Stick figures', 'A solid box around a player', 'The hammer vanishing', 'A glitchy exit gesture, removed'],
+        },
+        { kind: 'video', src: `${teslaBase}/trailer.mp4`, poster: `${teslaBase}/trailer-poster.jpg`, caption: 'The experience in action: the game on the left, the real players on the right. No sound.' },
+        {
+          kind: 'gallery',
+          id: 'exhibition',
+          eyebrow: 'Exhibition day',
+          heading: 'Strangers turned it into a race.',
+          body: 'Shown in a bright classroom to faculty and students, with no briefing. Most people found the wake gesture within seconds. There was no score, yet they raced to throw first, and onlookers were as engaged as the players.',
+          columns: 3,
+          images: [
+            { src: `${teslaBase}/classroom.jpg`, alt: 'Two players at a projector screen in a classroom', caption: 'In a classroom, on a pull-down screen.', aspect: 'aspect-[5/4]' },
+            { src: `${teslaBase}/visitors1.jpg`, alt: 'Visitors with both hands up, forming energy balls', caption: 'Both hands up: energy balls forming.', aspect: 'aspect-[5/4]' },
+            { src: `${teslaBase}/visitors2.jpg`, alt: 'A red and a blue current meeting across the screen', caption: 'A throw: red and blue meeting across the screen.', aspect: 'aspect-[5/4]' },
+          ],
+        },
+        {
+          kind: 'columns',
+          id: 'reflection',
+          eyebrow: 'Reflection',
+          heading: 'My role, my learnings and what comes next.',
+          columns: [
+            {
+              title: 'My role',
+              groups: [
+                {
+                  points: [
+                    { title: 'The inspiration', text: 'Brought in Nikola Tesla, and the idea of building an interaction around electricity.' },
+                    { title: 'The character', text: 'Worked on the hollow-body look of the players.' },
+                    { title: 'Sound', text: 'Worked on the game\u2019s sound effects.' },
+                    { title: 'Weapons', text: 'Introduced the weapons to the experience.' },
+                  ],
+                },
+              ],
+            },
+            {
+              title: 'What I learned',
+              groups: [
+                {
+                  points: [
+                    { title: 'Sound matters', text: 'It is a vital part of an immersive experience.' },
+                    { title: 'Don\u2019t predict the user', text: 'Keep the first build flexible, so user feedback can shape it and open up new possibilities.' },
+                    { title: 'Test early and often', text: 'Trial and testing are essential in tech and software-heavy projects.' },
+                  ],
+                },
+              ],
+            },
+            {
+              title: 'What comes next',
+              groups: [
+                {
+                  label: 'Inclusions',
+                  points: [
+                    { title: 'A scorecard', text: 'To show each player\u2019s wins.' },
+                    { title: 'More weapons and interactions', text: 'More ways for the two players to engage.' },
+                    { title: 'A better background', text: 'To lift the look of the whole game.' },
+                  ],
+                },
+                {
+                  label: 'Scope',
+                  points: [{ title: 'A museum exhibit', text: 'An educational experience in a Nikola Tesla or electricity section.' }],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'comic',
+          id: 'comic',
+          eyebrow: 'The comic',
+          heading: 'The project, told as a comic.',
+          body: 'Two students stuck for an idea, an imagined night in Tesla\u2019s lab, and an orb that tears into red and blue. The story behind the wall, with my teammate Jasnoor and me in it.',
+          team: { src: `${teslaBase}/comic-team.jpg`, alt: 'Comic character sketches of Abhinav and Jasnoor', aspect: 'aspect-[716/1212]' },
+          pages: [
+            { src: `${teslaBase}/comic-1.jpg`, alt: 'Comic cover: Nikola Tesla raising his hands to a coil throwing lightning, titled Tesla: The Invisible Connects' },
+            { src: `${teslaBase}/comic-2.jpg`, alt: 'Comic page: Abhinav and Jasnoor search for an idea and settle on Nikola Tesla and electricity' },
+            { src: `${teslaBase}/comic-3.jpg`, alt: 'Comic page: in an imagined 1892 laboratory, Tesla’s experiment explodes and leaves a glowing orb' },
+            { src: `${teslaBase}/comic-4.jpg`, alt: 'Comic page: the orb splits into a red and a blue figure that fight, and the visitors become the fighters' },
+          ],
+        },
+      ],
+    },
+    sections: [],
   },
 ]
 
