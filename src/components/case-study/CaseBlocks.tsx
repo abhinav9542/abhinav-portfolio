@@ -371,7 +371,7 @@ function BlockInner({ block }: { block: CaseBlock }) {
                 muted
                 playsInline
                 preload="metadata"
-                className="aspect-[3/1] w-full"
+                className={`${block.aspect ?? 'aspect-video'} w-full`}
               />
             </div>
             {block.caption && <p className="mt-3 text-xs text-warm-gray">{block.caption}</p>}
@@ -437,7 +437,7 @@ function BlockInner({ block }: { block: CaseBlock }) {
                     <div className="grid items-center gap-5 lg:grid-cols-2 lg:gap-24">
                       <div className={right ? 'lg:order-2' : ''}>
                         <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b10] shadow-[0_30px_80px_-40px_rgba(255,106,40,0.35)]">
-                          <img src={stage.image.src} alt={stage.image.alt} loading="lazy" draggable={false} className="h-full w-full object-cover" />
+                          <img src={stage.image.src} alt={stage.image.alt} loading="lazy" draggable={false} className={`h-full w-full ${stage.image.fit === 'contain' ? 'object-contain' : 'object-cover'}`} />
                         </div>
                       </div>
                       <div className={right ? 'lg:order-1 lg:text-right' : ''}>

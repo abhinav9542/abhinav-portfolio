@@ -146,7 +146,7 @@ export type CaseBlock =
   /** A project's progress as a trail: one stop per change, from the first attempt to the final piece. */
   | { kind: 'journey'; id?: string; eyebrow: string; heading: string; body?: string; stages: { tag: string; title: string; text: string; image: ProjectImage }[]; fixes?: string[]; play?: { title: string; steps: { move: string; result: string }[]; note?: string } }
   /** A silent, looping-free video of the work in use. */
-  | { kind: 'video'; id?: string; src: string; poster: string; caption?: string }
+  | { kind: 'video'; id?: string; src: string; poster: string; caption?: string; aspect?: string }
   /** Software and tools used, each with its logo and what it did. */
   | { kind: 'tools'; id?: string; eyebrow: string; heading: string; body?: string; tools: { name: string; role: string; logo: string }[] }
   /** Side-by-side columns of short points, e.g. my role, learnings, what comes next. */

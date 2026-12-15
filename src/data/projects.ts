@@ -14,6 +14,7 @@ import type { ProjectData } from '@/types/project'
 const dementiaAidBase = '/projects/dementia-aid'
 const steamDeckBase = '/projects/steam-deck-ergonomics'
 const teslaBase = '/projects/tesla-invisible-connects'
+const arBase = '/projects/ar-experiments'
 
 export const projects: ProjectData[] = [
   {
@@ -1531,7 +1532,7 @@ export const projects: ProjectData[] = [
           },
           fixes: ['All-white output', 'Phantom figures', 'Stick figures', 'A solid box around a player', 'The hammer vanishing', 'A glitchy exit gesture, removed'],
         },
-        { kind: 'video', src: `${teslaBase}/trailer.mp4`, poster: `${teslaBase}/trailer-poster.jpg`, caption: 'The experience in action: the game on the left, the real players on the right. No sound.' },
+        { kind: 'video', src: `${teslaBase}/trailer.mp4`, poster: `${teslaBase}/trailer-poster.jpg`, aspect: 'aspect-[3/1]', caption: 'The experience in action: the game on the left, the real players on the right. No sound.' },
         {
           kind: 'gallery',
           id: 'exhibition',
@@ -1607,6 +1608,117 @@ export const projects: ProjectData[] = [
             { src: `${teslaBase}/comic-2.jpg`, alt: 'Comic page: Abhinav and Jasnoor search for an idea and settle on Nikola Tesla and electricity' },
             { src: `${teslaBase}/comic-3.jpg`, alt: 'Comic page: in an imagined 1892 laboratory, Tesla’s experiment explodes and leaves a glowing orb' },
             { src: `${teslaBase}/comic-4.jpg`, alt: 'Comic page: the orb splits into a red and a blue figure that fight, and the visitors become the fighters' },
+          ],
+        },
+      ],
+    },
+    sections: [],
+  },
+  {
+    slug: 'ar-experiments',
+    title: 'AR Experiments',
+    tagline:
+      'Two small AR builds from the Experimental Media Lab: a Tesla WebAR in Mattercraft that runs in the browser, and a Goku AR in Unity.',
+    role: 'Designer & Builder',
+    year: '2026',
+    coverImage: `${arBase}/cover.jpg`,
+    tags: ['Augmented Reality', 'WebAR', 'Experimental Media'],
+    featured: true,
+    caseStudy: {
+      facts: [
+        { label: 'Module', value: 'Experimental Media Lab' },
+        { label: 'Tools', value: 'Mattercraft by Zappar, Unity' },
+        { label: 'Format', value: 'Marker-based WebAR, plus AR in Unity' },
+        { label: 'Year', value: '2026' },
+      ],
+      heroImage: { src: `${arBase}/hero-bg.jpg`, alt: '' },
+      heroOpacity: 1,
+      chapters: [
+        { id: 'demo', label: 'Demo' },
+        { id: 'concept', label: 'Concept' },
+        { id: 'journey', label: 'Process' },
+        { id: 'learnings', label: 'Learnings' },
+      ],
+      blocks: [
+        {
+          kind: 'glance',
+          problem: 'AR places digital objects into the real world, seen through a phone camera. My goal was to learn how by building a working AR experience.',
+          did: 'Designed a Tesla-style image target, trained it in Mattercraft, placed a 3D Nikola Tesla on it, added sparkle effects and tested on a phone. Then repeated the idea in Unity.',
+          outcome: 'A browser-based AR: scan the printed Tesla marker and Nikola Tesla appears on it, with sparkles at his hands. Plus a Goku AR in Unity.',
+        },
+        { kind: 'video', id: 'demo', src: `${arBase}/intro.mp4`, poster: `${arBase}/intro-poster.jpg`, caption: 'Ten seconds: the goal, the Mattercraft WebAR and the Unity AR. No sound.' },
+        {
+          kind: 'feature',
+          id: 'concept',
+          eyebrow: 'Concept',
+          heading: 'You see Tesla. But which Tesla?',
+          body: 'The marker looks like the familiar Tesla brand. Point a phone at it and the face behind the name appears in 3D: the inventor, Nikola Tesla. The printed picture becomes a way into a small story.',
+          bullets: [
+            'Scan the printed marker with a phone camera',
+            'Nikola Tesla appears, anchored to the marker',
+            'It runs in the browser, so nothing needs to be installed',
+          ],
+          image: { src: `${arBase}/marker.jpg`, alt: 'The Tesla-themed image target', aspect: 'aspect-square', caption: 'The image target.' },
+          flip: true,
+        },
+        {
+          kind: 'journey',
+          id: 'journey',
+          eyebrow: 'The process',
+          heading: 'From a marker to a character you can walk around.',
+          body: 'A marker-based AR experience uses a recognisable image as a tracking target. The camera finds the image and its angle, and the digital content is placed relative to it.',
+          stages: [
+            { tag: 'Marker', title: 'A Tesla-style image target', text: 'The marker is a Tesla-themed graphic rather than a portrait of the inventor, on purpose: you recognise “Tesla” first, then discover who is really inside. Strong contrast, a dominant T and circuit details help the camera track it. A 4096 px version was prepared for print.', image: { src: `${arBase}/marker.jpg`, alt: 'The Tesla-themed image target with a red lightning and circuit design', fit: 'contain' } },
+            { tag: 'Training', title: 'Teaching the camera the marker', text: 'Mattercraft’s training tool has a 2048 px limit, so I trained a smaller copy and exported it as a Zappar target file (.zpt). That file became the source of the ImageTracker.', image: { src: `${arBase}/train.jpg`, alt: 'Mattercraft’s flat target image screen with the Tesla artwork' } },
+            { tag: '3D model', title: 'Nikola Tesla in 3D', text: 'A stylised Nikola Tesla model (GLB) from Sketchfab was imported into Mattercraft. I didn’t model it myself; my work was choosing, importing and placing it. Its original scale was far too large for the marker.', image: { src: `${arBase}/model.jpg`, alt: 'The Nikola Tesla model in Mattercraft’s preview' } },
+            { tag: 'Anchoring', title: 'Attached to the marker, then tuned', text: 'The model is a child of the ImageTracker, so it follows the printed image instead of floating in space. X, Y and Z position and scale were adjusted over many live previews. The values that worked: position 0, 0.040, 0.02, scale 0.0015 on every axis.', image: { src: `${arBase}/attach.jpg`, alt: 'The model nested under ImageTracker in Mattercraft' } },
+            { tag: 'Phone test', title: 'Seeing it on a real phone', text: 'Opened through Mattercraft’s live preview in a mobile browser. Real-camera tests showed scale and depth problems that the desktop editor hid, so the model was refined until it sat above the marker.', image: { src: `${arBase}/phone.jpg`, alt: 'A phone showing the 3D Nikola Tesla over the printed Tesla marker', fit: 'contain' } },
+            { tag: 'Effects', title: 'Sparkles at his hands', text: 'The Particles package added two Sparkle effects, one per hand, placed beside the model under the ImageTracker and tuned for count, spread and lifetime. They are a glowing aura, not a jagged lightning bolt.', image: { src: `${arBase}/sparkles.jpg`, alt: 'Mattercraft’s scene hierarchy with the model and two Sparkle components' } },
+            { tag: 'Second build', title: 'The same idea in Unity', text: 'In Unity I applied it again: an AR session, an image target and a 3D Goku that stays pinned to a phone screen as the camera moves.', image: { src: `${arBase}/unity.jpg`, alt: 'Unity’s editor showing Goku standing on a phone screen in AR' } },
+          ],
+        },
+        {
+          kind: 'columns',
+          id: 'learnings',
+          eyebrow: 'Learnings',
+          heading: 'What I made, what I sourced and what I learned.',
+          columns: [
+            {
+              title: 'What I made',
+              groups: [
+                {
+                  points: [
+                    { title: 'The marker', text: 'The Tesla-themed image target, prepared for tracking and print.' },
+                    { title: 'The AR scene', text: 'Trained target, model placement and tuning, and sparkle effects in Mattercraft.' },
+                    { title: 'A second build', text: 'An AR image-tracking scene in Unity with a Goku character.' },
+                  ],
+                },
+              ],
+            },
+            {
+              title: 'What I sourced',
+              groups: [
+                {
+                  points: [
+                    { title: 'The 3D model', text: 'The Nikola Tesla model came from Sketchfab. My work was importing, scaling and placing it.' },
+                    { title: 'Sparkles, not lightning', text: 'The particles are an aura. A real lightning bolt would need its own graphic or mesh.' },
+                  ],
+                },
+              ],
+            },
+            {
+              title: 'What I learned',
+              groups: [
+                {
+                  points: [
+                    { title: 'A marker needs detail', text: 'It needs enough distinctive visual information to track reliably.' },
+                    { title: 'Parent to the tracker', text: 'The model must be a child of the ImageTracker to stay anchored.' },
+                    { title: 'Test in the real camera view', text: 'Scale and X, Y and Z position only come right on a phone.' },
+                    { title: 'Effects need their own depth', text: 'Separate particles must be positioned in the same depth plane as the model.' },
+                  ],
+                },
+              ],
+            },
           ],
         },
       ],
