@@ -152,9 +152,7 @@ export function WorkGrid() {
             <div
               key={side}
               className={`flex flex-col gap-10 ${
-                side === "left"
-                  ? "order-2 md:order-1 md:mb-32"
-                  : "order-3 md:mt-32"
+                side === "left" ? "order-2 md:order-1" : "order-3"
               }`}
             >
               <AnimatePresence>
@@ -165,7 +163,7 @@ export function WorkGrid() {
                       ref={(el) => {
                         cardRefs.current[index] = el;
                       }}
-                      className={`w-full md:max-w-[340px] ${
+                      className={`w-full md:max-w-[306px] ${
                         side === "left" ? "md:ml-auto" : "md:mr-auto"
                       }`}
                       initial={{

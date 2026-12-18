@@ -76,15 +76,15 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
 
         <div className={SPACE ? 'px-5 pb-5 pt-2.5' : 'p-6'}>
-          <div className="flex flex-wrap gap-2">
+          <div className={`flex flex-wrap gap-2 ${SPACE ? 'max-h-[26px] overflow-hidden' : ''}`}>
             {(SPACE ? project.tags.slice(0, 2) : project.tags).map((tag) => (
               <Tag key={tag} className={SPACE ? 'px-2.5! py-1! text-[10px]!' : ''}>
                 {tag}
               </Tag>
             ))}
           </div>
-          <div className={`flex items-center justify-between gap-4 ${SPACE ? 'mt-3' : 'mt-4'}`}>
-            <h3 className={`font-display text-navy ${SPACE ? 'text-xl' : 'text-2xl'}`}>{project.title}</h3>
+          <div className={`flex justify-between gap-4 ${SPACE ? 'mt-3 items-start' : 'mt-4 items-center'}`}>
+            <h3 className={`font-display text-navy ${SPACE ? 'min-h-[50px] text-xl leading-tight' : 'text-2xl'}`}>{project.title}</h3>
             <span
               aria-hidden
               className="flex h-9 w-9 shrink-0 -translate-x-1 items-center justify-center rounded-full border border-navy/15 text-navy opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:border-terracotta group-hover:text-terracotta group-hover:opacity-100"
